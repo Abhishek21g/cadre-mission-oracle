@@ -1,0 +1,35 @@
+name: broken-leader-conflict
+description: Overlapping leader terms — multi-agent coordination failure
+constants:
+  midday_start: 4
+  midday_end: 6
+  max_power_wh: 200
+  min_sleep_hours: 2
+rovers:
+  - id: ranger_1
+  - id: ranger_2
+  - id: ranger_3
+leaders:
+  - rover: ranger_1
+    start_hour: 0
+    end_hour: 8
+  - rover: ranger_2
+    start_hour: 5
+    end_hour: 10
+sync_tasks:
+  - id: gpr_wrong_leader
+    type: gpr_measurement
+    rovers: [ranger_1, ranger_2, ranger_3]
+    start_hour: 6
+    duration_hours: 1
+    leader: ranger_1
+schedules:
+  - rover: ranger_1
+    sleep_hours: 2
+    activities: []
+  - rover: ranger_2
+    sleep_hours: 2
+    activities: []
+  - rover: ranger_3
+    sleep_hours: 2
+    activities: []

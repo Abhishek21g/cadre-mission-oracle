@@ -1,0 +1,36 @@
+name: broken-thermal-midday
+description: GPR drive scheduled during lunar midday thermal blackout — CADRE thermal envelope violation
+constants:
+  midday_start: 4
+  midday_end: 6
+  max_power_wh: 200
+  min_sleep_hours: 2
+rovers:
+  - id: ranger_1
+  - id: ranger_2
+  - id: ranger_3
+leaders:
+  - rover: ranger_1
+    start_hour: 0
+    end_hour: 10
+sync_tasks:
+  - id: gpr_midday_disaster
+    type: gpr_measurement
+    rovers: [ranger_1, ranger_2, ranger_3]
+    start_hour: 4.5
+    duration_hours: 1.5
+    leader: ranger_1
+schedules:
+  - rover: ranger_1
+    sleep_hours: 3
+    activities:
+      - hour: 4.5
+        type: drive
+        power_wh: 60
+        duration_hours: 1
+  - rover: ranger_2
+    sleep_hours: 2
+    activities: []
+  - rover: ranger_3
+    sleep_hours: 2
+    activities: []

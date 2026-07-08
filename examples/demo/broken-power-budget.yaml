@@ -1,0 +1,38 @@
+name: broken-power-budget
+description: Rover exceeds daily power budget without adequate sleep
+constants:
+  midday_start: 4
+  midday_end: 6
+  max_power_wh: 150
+  min_sleep_hours: 3
+rovers:
+  - id: ranger_1
+  - id: ranger_2
+leaders:
+  - rover: ranger_1
+    start_hour: 0
+    end_hour: 10
+sync_tasks: []
+schedules:
+  - rover: ranger_1
+    sleep_hours: 1
+    activities:
+      - hour: 1
+        type: drive
+        power_wh: 80
+        duration_hours: 1
+      - hour: 2.5
+        type: drive
+        power_wh: 90
+        duration_hours: 1
+      - hour: 7
+        type: perception
+        power_wh: 50
+        duration_hours: 0.5
+  - rover: ranger_2
+    sleep_hours: 2
+    activities:
+      - hour: 3
+        type: drive
+        power_wh: 40
+        duration_hours: 0.5
